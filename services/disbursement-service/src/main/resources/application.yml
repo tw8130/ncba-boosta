@@ -1,0 +1,27 @@
+server:
+  port: ${SERVER_PORT:7601}
+
+spring:
+  application:
+    name: disbursement-service
+  datasource:
+    url: ${DB_URL:jdbc:sqlserver://manu.database.windows.net:1433;databaseName=Emmanuel;encrypt=true;trustServerCertificate=false;loginTimeout=30}
+    username: ${DB_USERNAME:manu}
+    password: ${DB_PASSWORD:Kimaa@5330}
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+t24:
+  url: ${T24_URL:http://localhost:8093/api/v1}
+
+services:
+  loan-url: ${LOAN_SERVICE_URL:http://localhost:7301}
+  scoring-url: ${SCORING_SERVICE_URL:http://localhost:7401}
+  anchor-url: ${ANCHOR_SERVICE_URL:http://localhost:7227}

@@ -1,0 +1,19 @@
+server:
+  port: ${SERVER_PORT:7501}
+
+spring:
+  application:
+    name: kyc-service
+  datasource:
+    url: ${DB_URL:jdbc:sqlserver://manu.database.windows.net:1433;databaseName=Emmanuel;encrypt=true;trustServerCertificate=false;loginTimeout=30}
+    username: ${DB_USERNAME:manu}
+    password: ${DB_PASSWORD:Kimaa@5330}
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

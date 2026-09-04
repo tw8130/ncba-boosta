@@ -1,0 +1,39 @@
+server:
+  port: ${SERVER_PORT:7401}
+
+spring:
+  application:
+    name: scoring-service
+  datasource:
+    url: ${DB_URL:jdbc:sqlserver://manu.database.windows.net:1433;databaseName=Emmanuel;encrypt=true;trustServerCertificate=false;loginTimeout=30}
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+    username: ${DB_USERNAME:manu}
+    password: ${DB_PASSWORD:Kimaa@5330}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+scoring:
+  engine:
+    url: ${SCORING_ENGINE_URL:http://localhost:8092/api/v1}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:6601/eureka/
+    fetch-registry: true
+    register-with-eureka: true
