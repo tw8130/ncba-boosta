@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 HELP.md
 target/
 .env
@@ -33,3 +34,12 @@ build/
 
 ### VS Code ###
 .vscode/
+=======
+node_modules
+dist
+.DS_Store
+*.local
+*.tsbuildinfo
+*.d.ts
+!src/**/*.d.ts
+>>>>>>> dd4e597baf0d782a64a6999c8d9683746336c6f9
